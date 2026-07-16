@@ -33,7 +33,6 @@ class CodeReviewRequest(BaseModel):
         description="Optional: what is this code supposed to do?"
     )
 
-
 # Agents functionalities
 # Agent 1: Code Analysis
 class AnalysisResult(BaseModel):
