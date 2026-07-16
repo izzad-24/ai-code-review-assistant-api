@@ -5,4 +5,5 @@ langchain-groq
 langgraph
 python-dotenv
 pydantic
+pydantic-settings
 httpx
