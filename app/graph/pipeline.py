@@ -5,7 +5,7 @@ from app.agents.issue_detector import issue_detector_node
 from app.agents.improver import improver_node
 
 
-# ── Adapter + error wrapper ────────────────────────────────────────────────────
+# Adapter + error wrapper for AI agents 
 def make_safe_node(fn):
     """
     Wraps an agent function with two guarantees:
@@ -25,7 +25,8 @@ def make_safe_node(fn):
     return wrapped
 
 
-# ── Conditional edge router ────────────────────────────────────────────────────
+# Conditional edge router, the next "-->" in workflow
+# After each agent, check if an error was recorded.
 def check_error(state) -> str:
     """
     After each agent, check if an error was recorded.
@@ -35,7 +36,7 @@ def check_error(state) -> str:
     return "end" if error else "continue"
 
 
-# ── Pipeline builder ───────────────────────────────────────────────────────────
+# The main Pipeline builder 
 def build_pipeline():
     workflow = StateGraph(AgentState)
 
@@ -49,10 +50,10 @@ def build_pipeline():
 
     # After analyzer: check for errors, then route
     workflow.add_conditional_edges(
-        "analyzer",
-        check_error,
-        {"continue": "issue_detector", "end": END}
-    )
+        "analyzer",     # run this node
+        check_error,    # call function to decide next step
+        {"continue": "issue_detector", "end": END} # if continue, go to issue_detector
+    )                                              # if end, go to END
 
     # After issue_detector: check for errors, then route
     workflow.add_conditional_edges(
@@ -64,8 +65,9 @@ def build_pipeline():
     # After improver: always end
     workflow.add_edge("improver", END)
 
+    # Compile the graph
     return workflow.compile()
 
 
-# ── Compile once when this module is imported ──────────────────────────────────
+# Compile once when this module is imported
 pipeline = build_pipeline()
