@@ -1,0 +1,25 @@
+# Secrets — never bake into image, pass via docker-compose instead
+.env
+
+# Git history — not needed inside container
+.git
+.gitignore
+
+# Python cache — rebuilds automatically inside container
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+
+# Tests — not needed at runtime
+tests/
+
+# OS clutter
+.DS_Store
+
+# Docker files themselves
+docker-compose.yml
+
+# Docs
+README.md
