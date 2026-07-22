@@ -1,0 +1,28 @@
+# version: "3.9" no longer need it as of July 2026
+
+services:
+  api:
+    # Build the image from the Dockerfile in the current directory
+    build: .
+
+    # A readable name for the running container
+    container_name: ai-code-review-api
+
+    # Map host port 8000 → container port 8000
+    # Format is always "host:container"
+    # Change the left number if 8000 is already in use on your machine
+    ports:
+      - "8000:8000"
+
+    # Load your .env file into the container's environment
+    # This is how secrets get in WITHOUT being baked into the image
+    env_file:
+      - .env
+
+    # Override DEBUG to False in the containerised environment
+    environment:
+      - DEBUG=False
+
+    # Restart the container automatically if it crashes
+    # "unless-stopped" = restart on crash, but not if you manually stop it
+    restart: unless-stopped
