@@ -7,3 +7,5 @@ python-dotenv
 pydantic
 pydantic-settings
 httpx
+httpx2
+pytest
